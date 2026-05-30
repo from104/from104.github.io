@@ -26,18 +26,27 @@
 
         <div class="row q-gutter-sm q-mt-lg">
           <q-btn
-            :to="{ name: 'projects' }"
+            :to="{ name: 'activities' }"
             color="primary"
             unelevated
             no-caps
             size="md"
-            label="프로젝트 보기"
+            label="활동 보기"
             icon-right="arrow_forward"
             class="cta-btn"
           />
           <q-btn
-            :to="{ name: 'about' }"
+            :to="{ name: 'projects' }"
             outline
+            color="primary"
+            no-caps
+            size="md"
+            label="프로젝트"
+            class="cta-btn"
+          />
+          <q-btn
+            :to="{ name: 'about' }"
+            flat
             color="primary"
             no-caps
             size="md"
@@ -46,6 +55,23 @@
           />
         </div>
       </div>
+    </section>
+
+    <!-- 통계 -->
+    <section class="page-wrap q-mt-xl">
+      <q-card flat bordered class="stats-card">
+        <div class="row text-center">
+          <div
+            v-for="(s, i) in stats"
+            :key="s.label"
+            class="col-6 col-sm-3 q-py-md"
+            :class="{ 'stat-divider': i > 0 }"
+          >
+            <div class="text-h4 text-weight-bold gradient-text">{{ s.value }}</div>
+            <div class="text-caption text-grey-7">{{ s.label }}</div>
+          </div>
+        </div>
+      </q-card>
     </section>
 
     <!-- 정체성 3축 -->
@@ -61,6 +87,41 @@
               <q-icon :name="role.icon" size="32px" color="primary" />
               <div class="text-h6 text-weight-bold q-mt-sm">{{ role.title }}</div>
               <div class="text-body2 text-grey-7 q-mt-xs">{{ role.desc }}</div>
+            </q-card-section>
+          </q-card>
+        </div>
+      </div>
+    </section>
+
+    <!-- 활동 영역 -->
+    <section class="page-wrap q-mt-xl">
+      <div class="row items-center justify-between q-mb-md">
+        <h2 class="section-title">활동의 갈래</h2>
+        <q-btn
+          :to="{ name: 'activities' }"
+          flat
+          dense
+          no-caps
+          color="primary"
+          label="자세히"
+          icon-right="chevron_right"
+        />
+      </div>
+      <div class="row q-col-gutter-md">
+        <div
+          v-for="a in activities"
+          :key="a.key"
+          class="col-12 col-sm-6"
+        >
+          <q-card flat bordered class="full-height lift area-card">
+            <q-card-section class="row items-center no-wrap q-gutter-sm">
+              <q-avatar :color="a.color" text-color="white" rounded size="44px">
+                <q-icon :name="a.icon" size="24px" />
+              </q-avatar>
+              <div>
+                <div class="text-subtitle1 text-weight-bold">{{ a.title }}</div>
+                <div class="text-caption text-grey-7">{{ a.summary }}</div>
+              </div>
             </q-card-section>
           </q-card>
         </div>
@@ -131,6 +192,7 @@
 <script setup>
 import { useMeta } from 'quasar'
 import { projects } from 'src/data/projects'
+import { activities } from 'src/data/activities'
 import { listPosts } from 'src/lib/posts'
 import { formatDate } from 'src/lib/format'
 import ProjectCard from 'components/ProjectCard.vue'
@@ -155,13 +217,20 @@ const roles = [
   {
     icon: 'code',
     title: '개발자',
-    desc: 'Linux · Node.js · Quasar · AutoHotkey. AI와 함께 의도를 코드로 옮깁니다.'
+    desc: 'Rust · Node.js · Quasar. ATIT에서 입력기·접근성 도구를 만들고, AI와 함께 짓습니다.'
   },
   {
     icon: 'volunteer_activism',
     title: '리더',
     desc: '가치이룸센터 소장. 사람과 기술을 연결해 더 평등한 환경을 만듭니다.'
   }
+]
+
+const stats = [
+  { value: '10년+', label: '자립생활 현장' },
+  { value: projects.length, label: '오픈 프로젝트' },
+  { value: '4', label: 'ATIT 제품군' },
+  { value: '∞', label: '입에 문 젓가락' }
 ]
 
 const featured = projects.filter((p) => p.featured)
@@ -200,7 +269,15 @@ body.body--dark .hero-sub {
   letter-spacing: -0.02em;
   margin: 0;
 }
-.role-card {
+.role-card,
+.area-card {
   border-radius: 16px;
+}
+.stats-card {
+  border-radius: 16px;
+  overflow: hidden;
+}
+.stat-divider {
+  border-left: 1px solid rgba(125, 125, 125, 0.18);
 }
 </style>

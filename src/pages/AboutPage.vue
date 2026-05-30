@@ -49,6 +49,11 @@
 
     <q-separator class="q-my-xl" />
 
+    <h2 class="section-title q-mb-lg">걸어온 길</h2>
+    <TimelineList :items="timeline" />
+
+    <q-separator class="q-my-xl" />
+
     <div class="row q-gutter-sm">
       <q-btn
         outline
@@ -76,6 +81,8 @@
 
 <script setup>
 import { useMeta } from 'quasar'
+import TimelineList from 'components/TimelineList.vue'
+import { timeline } from 'src/data/timeline'
 
 useMeta({
   title: '소개',
@@ -94,6 +101,12 @@ useMeta({
   font-size: clamp(2rem, 5vw, 2.8rem);
   font-weight: 800;
   letter-spacing: -0.03em;
+  margin: 0;
+}
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   margin: 0;
 }
 </style>

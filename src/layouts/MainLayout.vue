@@ -171,6 +171,7 @@ const year = new Date().getFullYear()
 const navLinks = [
   { name: 'home', label: '홈', icon: 'home' },
   { name: 'about', label: '소개', icon: 'person' },
+  { name: 'activities', label: '활동', icon: 'volunteer_activism' },
   { name: 'projects', label: '프로젝트', icon: 'code' },
   { name: 'blog', label: '블로그', icon: 'article' }
 ]

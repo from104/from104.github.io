@@ -5,7 +5,16 @@
         <q-icon :name="project.icon || 'folder'" />
       </q-avatar>
       <div class="col">
-        <div class="text-h6 text-weight-bold">{{ project.name }}</div>
+        <div class="row items-center q-gutter-xs no-wrap">
+          <span class="text-h6 text-weight-bold">{{ project.name }}</span>
+          <q-badge
+            v-if="project.badge"
+            color="deep-purple-5"
+            text-color="white"
+            class="text-weight-bold"
+            :label="project.badge"
+          />
+        </div>
         <div class="text-caption text-grey-7">{{ project.tagline }}</div>
       </div>
       <q-badge
