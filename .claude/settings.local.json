@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash(echo \"npm: $\\(npm -v 2>&1\\)\")",
+      "Bash(pnpm -v)",
+      "Bash(echo \"pnpm: $\\(pnpm -v 2>&1\\)\")",
+      "Bash(yarn -v)",
+      "Bash(echo \"quasar: $\\(npm view quasar version 2>&1\\)\")",
+      "Bash(echo \"app-vite: $\\(npm view @quasar/app-vite version 2>&1\\)\")",
+      "Bash(echo \"extras: $\\(npm view @quasar/extras version 2>&1\\)\")",
+      "Bash(echo \"vue: $\\(npm view vue version 2>&1\\)\")",
+      "Bash(echo \"vue-router: $\\(npm view vue-router version 2>&1\\)\")"
+    ]
+  }
+}
