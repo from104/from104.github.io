@@ -217,7 +217,7 @@ const roles = [
   {
     icon: 'code',
     title: '개발자',
-    desc: 'Rust · Node.js · Quasar. ATIT에서 입력기·접근성 도구를 만들고, AI와 함께 짓습니다.'
+    desc: 'Rust · Node.js · Quasar. 한국어 입력기와 필요한 도구를 직접 만들고, AI와 함께 짓습니다.'
   },
   {
     icon: 'volunteer_activism',
@@ -228,8 +228,8 @@ const roles = [
 
 const stats = [
   { value: '10년+', label: '자립생활 현장' },
-  { value: projects.length, label: '오픈 프로젝트' },
-  { value: '4', label: 'ATIT 제품군' },
+  { value: projects.length, label: '오픈소스 도구' },
+  { value: activities.length, label: '활동 영역' },
   { value: '∞', label: '입에 문 젓가락' }
 ]
 

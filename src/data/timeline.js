@@ -25,8 +25,8 @@ export const timeline = [
   },
   {
     year: '상시',
-    title: 'ATIT — 포용기술(InclusiTech) 만들기',
-    desc: 'UNIM(입력기), QCalc(계산기), mocil(센터 관리), AIyagi(AI 창작)까지. "모두를 위한, 모두에 의한 IT"를 코드로 실천한다.',
+    title: '필요한 것을 직접 짓는다',
+    desc: 'UNIM(한/영 자동전환 입력기 엔진), QCalc(계산기), n2md(HWP→Markdown 변환기)까지. 입력과 문서의 장벽을 낮추는 도구를, 필요해서 만들고 즐겨서 키운다.',
     icon: 'auto_awesome',
     tag: '개발'
   },
