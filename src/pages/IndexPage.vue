@@ -1,171 +1,38 @@
 <template>
   <q-page>
-    <!-- 히어로 -->
-    <section class="hero">
-      <div class="page-wrap">
-        <q-chip
-          dense
-          color="primary"
-          text-color="white"
-          class="q-mb-md text-weight-medium"
-          icon="bolt"
-        >
-          가치이룸센터 소장 · 개발자 · 활동가
-        </q-chip>
-
-        <h1 class="hero-title">
-          안녕하세요,<br />
-          <span class="gradient-text">서기현</span>입니다.
-        </h1>
-
-        <p class="hero-sub">
-          장애인의 권리를 위해 싸우고, 코드로 세상의 문턱을 낮춥니다.
-          오른발로 마우스를, 입에 문 젓가락으로 키보드를 다루며 —
-          <strong>의도로 짓는 사람</strong>입니다.
-        </p>
-
-        <div class="row q-gutter-sm q-mt-lg">
-          <q-btn
-            :to="{ name: 'activities' }"
-            color="primary"
-            unelevated
-            no-caps
-            size="md"
-            label="활동 보기"
-            icon-right="arrow_forward"
-            class="cta-btn"
-          />
-          <q-btn
-            :to="{ name: 'projects' }"
-            outline
-            color="primary"
-            no-caps
-            size="md"
-            label="프로젝트"
-            class="cta-btn"
-          />
-          <q-btn
-            :to="{ name: 'about' }"
-            flat
-            color="primary"
-            no-caps
-            size="md"
-            label="더 알아보기"
-            class="cta-btn"
-          />
-        </div>
-      </div>
+    <!-- 소개: 한 줄이면 충분하다 -->
+    <section class="intro page-wrap">
+      <p class="intro-line">
+        서기현<span class="handle">from104</span>
+      </p>
+      <p class="intro-sub">
+        가치이룸센터에서 일하고, 필요한 도구를 만듭니다.
+        만든 것과 쓴 글을 여기에 둡니다.
+      </p>
     </section>
 
-    <!-- 통계 -->
+    <!-- 프로젝트 -->
     <section class="page-wrap q-mt-xl">
-      <q-card flat bordered class="stats-card">
-        <div class="row text-center">
-          <div
-            v-for="(s, i) in stats"
-            :key="s.label"
-            class="col-6 col-sm-3 q-py-md"
-            :class="{ 'stat-divider': i > 0 }"
-          >
-            <div class="text-h4 text-weight-bold gradient-text">{{ s.value }}</div>
-            <div class="text-caption text-grey-7">{{ s.label }}</div>
-          </div>
-        </div>
-      </q-card>
-    </section>
-
-    <!-- 정체성 3축 -->
-    <section class="page-wrap q-mt-xl">
-      <div class="row q-col-gutter-md">
-        <div
-          v-for="role in roles"
-          :key="role.title"
-          class="col-12 col-sm-4"
-        >
-          <q-card flat bordered class="full-height role-card lift">
-            <q-card-section>
-              <q-icon :name="role.icon" size="32px" color="primary" />
-              <div class="text-h6 text-weight-bold q-mt-sm">{{ role.title }}</div>
-              <div class="text-body2 text-grey-7 q-mt-xs">{{ role.desc }}</div>
-            </q-card-section>
-          </q-card>
-        </div>
-      </div>
-    </section>
-
-    <!-- 활동 영역 -->
-    <section class="page-wrap q-mt-xl">
-      <div class="row items-center justify-between q-mb-md">
-        <h2 class="section-title">활동의 갈래</h2>
-        <q-btn
-          :to="{ name: 'activities' }"
-          flat
-          dense
-          no-caps
-          color="primary"
-          label="자세히"
-          icon-right="chevron_right"
-        />
+      <div class="row items-baseline justify-between q-mb-md">
+        <h2 class="section-title">프로젝트</h2>
+        <router-link :to="{ name: 'projects' }" class="more-link">전체</router-link>
       </div>
       <div class="row q-col-gutter-md">
         <div
-          v-for="a in activities"
-          :key="a.key"
-          class="col-12 col-sm-6"
-        >
-          <q-card flat bordered class="full-height lift area-card">
-            <q-card-section class="row items-center no-wrap q-gutter-sm">
-              <q-avatar :color="a.color" text-color="white" rounded size="44px">
-                <q-icon :name="a.icon" size="24px" />
-              </q-avatar>
-              <div>
-                <div class="text-subtitle1 text-weight-bold">{{ a.title }}</div>
-                <div class="text-caption text-grey-7">{{ a.summary }}</div>
-              </div>
-            </q-card-section>
-          </q-card>
-        </div>
-      </div>
-    </section>
-
-    <!-- 주요 프로젝트 -->
-    <section class="page-wrap q-mt-xl">
-      <div class="row items-center justify-between q-mb-md">
-        <h2 class="section-title">주요 프로젝트</h2>
-        <q-btn
-          :to="{ name: 'projects' }"
-          flat
-          dense
-          no-caps
-          color="primary"
-          label="전체 보기"
-          icon-right="chevron_right"
-        />
-      </div>
-      <div class="row q-col-gutter-md">
-        <div
-          v-for="p in featured"
+          v-for="p in projects"
           :key="p.name"
-          class="col-12 col-sm-6"
+          class="col-12 col-md-4"
         >
           <ProjectCard :project="p" />
         </div>
       </div>
     </section>
 
-    <!-- 최근 글 -->
+    <!-- 글 -->
     <section class="page-wrap q-mt-xl q-mb-xl">
-      <div class="row items-center justify-between q-mb-md">
-        <h2 class="section-title">최근 글</h2>
-        <q-btn
-          :to="{ name: 'blog' }"
-          flat
-          dense
-          no-caps
-          color="primary"
-          label="블로그"
-          icon-right="chevron_right"
-        />
+      <div class="row items-baseline justify-between q-mb-sm">
+        <h2 class="section-title">글</h2>
+        <router-link :to="{ name: 'blog' }" class="more-link">전체</router-link>
       </div>
       <q-list separator>
         <q-item
@@ -174,14 +41,14 @@
           v-ripple
           clickable
           :to="{ name: 'post', params: { slug: post.slug } }"
-          class="rounded-borders"
+          class="post-row"
         >
           <q-item-section>
-            <q-item-label class="text-weight-bold text-body1">{{ post.title }}</q-item-label>
-            <q-item-label caption lines="2">{{ post.excerpt }}</q-item-label>
+            <q-item-label class="text-weight-medium text-body1">{{ post.title }}</q-item-label>
+            <q-item-label caption lines="1">{{ post.excerpt }}</q-item-label>
           </q-item-section>
           <q-item-section side top>
-            <q-item-label caption>{{ formatDate(post.date) }}</q-item-label>
+            <q-item-label caption class="post-date">{{ formatDate(post.date) }}</q-item-label>
           </q-item-section>
         </q-item>
       </q-list>
@@ -192,7 +59,6 @@
 <script setup>
 import { useMeta } from 'quasar'
 import { projects } from 'src/data/projects'
-import { activities } from 'src/data/activities'
 import { listPosts } from 'src/lib/posts'
 import { formatDate } from 'src/lib/format'
 import ProjectCard from 'components/ProjectCard.vue'
@@ -203,81 +69,62 @@ useMeta({
   meta: {
     description: {
       name: 'description',
-      content: '서기현(from104) — 가치이룸센터 소장, 장애인 권리 활동가, 개발자. 포트폴리오와 블로그.'
+      content: '서기현(from104)의 프로젝트와 글. UNIM · QCalc · n2md.'
     }
   }
 })
 
-const roles = [
-  {
-    icon: 'campaign',
-    title: '활동가',
-    desc: '장애인 자립생활과 권리를 위해 현장에서 싸웁니다. 파워체어풋볼 국제 활동도 함께.'
-  },
-  {
-    icon: 'code',
-    title: '개발자',
-    desc: 'Rust · Node.js · Quasar. 한국어 입력기와 필요한 도구를 직접 만들고, AI와 함께 짓습니다.'
-  },
-  {
-    icon: 'volunteer_activism',
-    title: '리더',
-    desc: '가치이룸센터 소장. 사람과 기술을 연결해 더 평등한 환경을 만듭니다.'
-  }
-]
-
-const stats = [
-  { value: '10년+', label: '자립생활 현장' },
-  { value: projects.length, label: '오픈소스 도구' },
-  { value: activities.length, label: '활동 영역' },
-  { value: '∞', label: '입에 문 젓가락' }
-]
-
-const featured = projects.filter((p) => p.featured)
-const recentPosts = listPosts().slice(0, 3)
+const recentPosts = listPosts().slice(0, 5)
 </script>
 
 <style scoped lang="scss">
-.hero {
-  padding: 4.5rem 0 1rem;
+.intro {
+  padding-top: 3.5rem;
 }
-.hero-title {
-  font-size: clamp(2.2rem, 6vw, 3.4rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  margin: 0 0 1.2rem;
+.intro-line {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.4rem;
 }
-.hero-sub {
-  font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+.handle {
+  margin-left: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  opacity: 0.55;
+  letter-spacing: 0;
+}
+.intro-sub {
+  font-size: 1.05rem;
   line-height: 1.7;
-  max-width: 38rem;
+  max-width: 36rem;
   word-break: keep-all;
-  color: var(--q-dark);
-  opacity: 0.85;
-}
-body.body--dark .hero-sub {
-  color: #fff;
-}
-.cta-btn {
-  border-radius: 12px;
-  padding: 0.45rem 1.1rem;
+  margin: 0;
+  opacity: 0.8;
 }
 .section-title {
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   margin: 0;
 }
-.role-card,
-.area-card {
-  border-radius: 16px;
+.more-link {
+  font-size: 0.9rem;
+  color: inherit;
+  opacity: 0.55;
+  text-decoration: none;
+  &:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
 }
-.stats-card {
-  border-radius: 16px;
-  overflow: hidden;
+.post-row {
+  border-radius: 8px;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
 }
-.stat-divider {
-  border-left: 1px solid rgba(125, 125, 125, 0.18);
+.post-date {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 </style>
